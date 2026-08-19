@@ -156,11 +156,6 @@ p{margin:0 0 1rem;max-width:66ch}
 .tl .when{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .tl p{margin:.3rem 0 0;font-size:.94rem;color:var(--soft)}
 
-/* ---------- next slot ---------- */
-.slot{border:1.5px dashed var(--line);border-radius:var(--frame-radius);padding:1.5rem;background:transparent}
-.slot h3{color:var(--soft);margin-bottom:.4rem}
-.slot p{font-size:.92rem;color:var(--soft);margin:0}
-
 /* ---------- contact ---------- */
 .contact{text-align:left}
 .contact .big{font-size:clamp(1.6rem,4.5vw,3rem);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 1.5rem;max-width:20ch}
@@ -179,7 +174,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
 <nav class="rail" aria-label="Section navigation">
   <a href="#intro">Intro</a>
   <a href="#wholecare">WholeCare WIS</a>
-  <a href="#practice">Practice</a>
+  <a href="#experience">Experience</a>
   <a href="#background">Background</a>
   <a href="#contact">Contact</a>
 </nav>
@@ -188,7 +183,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
 
   <!-- ============ HERO ============ -->
   <header class="hero frame" id="intro">
-    <p class="frame__label">frame: intro — lafayette, la</p>
+    <p class="frame__label">lafayette, louisiana</p>
     <h1 class="hero__name">Ange<br>Lionel<br><em>Ehui</em></h1>
     <div class="hero__grid">
       <div>
@@ -196,6 +191,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
         <p class="lead">Informatics student at UL Lafayette, concentrating in Interactive Media &amp; Technology. My work sits where interaction design meets data architecture: wireframes that survive contact with a real schema, and screens that make a person's control over their own information visible instead of buried.</p>
         <div class="actions">
           <a class="btn btn--go" href="#wholecare">See the case study</a>
+          <a class="btn" href="https://wholecare-wis.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
           <a class="btn" href="Ange_Lionel_Ehui_Resume.pdf">Résumé (PDF)</a>
           <a class="btn" href="mailto:eangelionel@gmail.com">Email</a>
         </div>
@@ -207,7 +203,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
           <dt>Next</dt><dd>M.F.A./M.S. Digital Media Arts &amp; Engineering, LSU</dd>
           <dt>Based</dt><dd>Lafayette, Louisiana</dd>
           <dt>Speaks</dt><dd>French (native) · English (fluent)</dd>
-          <dt>Links</dt><dd><a href="https://github.com/angelionel-netizen">GitHub</a> · <a href="https://linkedin.com/in/ange-ehui-7196b62b1/">LinkedIn</a></dd>
+          <dt>Links</dt><dd><a href="https://github.com/angelionel-netizen">GitHub</a> · <a href="https://linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a></dd>
         </dl>
       </div>
     </div>
@@ -215,7 +211,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
 
   <!-- ============ CASE STUDY ============ -->
   <section class="frame" id="wholecare">
-    <p class="frame__label">frame: case-study — wholecare wis</p>
+    <p class="frame__label">case study — wholecare wis</p>
     <div class="frame__body">
       <div class="case__head">
         <div>
@@ -225,6 +221,10 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
           <ul class="tags">
             <li>React 19</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>REST</li>
           </ul>
+          <div class="actions">
+            <a class="btn btn--go" href="https://wholecare-wis.vercel.app/" target="_blank" rel="noopener">Open the live app ↗</a>
+            <a class="btn" href="https://github.com/angelionel-netizen/wholecare-wis" target="_blank" rel="noopener">View source</a>
+          </div>
         </div>
         <div class="meta">
           <div><span>Role</span><span>Sole designer &amp; developer</span></div>
@@ -232,7 +232,8 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
           <div><span>Scope</span><span>8 screens · 2 portals</span></div>
           <div><span>Data</span><span>5-table relational schema</span></div>
           <div><span>API</span><span>4 REST endpoints</span></div>
-          <div><span>Repo</span><span><a href="https://github.com/angelionel-netizen/wholecare-wis" style="color:var(--select);text-decoration:none">wholecare-wis ↗</a></span></div>
+          <div><span>Live</span><span><a href="https://wholecare-wis.vercel.app/" target="_blank" rel="noopener" style="color:var(--select);text-decoration:none">wholecare-wis.vercel.app ↗</a></span></div>
+          <div><span>Repo</span><span><a href="https://github.com/angelionel-netizen/wholecare-wis" target="_blank" rel="noopener" style="color:var(--select);text-decoration:none">github ↗</a></span></div>
         </div>
       </div>
 
@@ -329,10 +330,10 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
   </section>
 
   <!-- ============ PRACTICE ============ -->
-  <section class="frame" id="practice">
-    <p class="frame__label">frame: practice — how i work</p>
+  <section class="frame" id="experience">
+    <p class="frame__label">experience — how i work</p>
     <div class="frame__body">
-      <h2>Practice</h2>
+      <h2>Experience</h2>
       <p class="lead">Two years of coursework in human–computer interaction taught me to draw the flow before writing the component. An A.A.S. in application development taught me that the flow is a lie until the database agrees with it. I try to do both.</p>
 
       <hr class="rule">
@@ -370,26 +371,12 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
         </div>
       </div>
 
-      <hr class="rule">
-
-      <!-- TODO(Ange): replace each slot below with a real project as you finish it.
-           Keep the same shape: what the problem was, what you decided, what you'd change. -->
-      <div class="cols">
-        <div class="slot">
-          <h3>Next: an interactive piece</h3>
-          <p>DMAE reviewers want to see motion, sound, or play — not only systems. Slot reserved for a Three.js / p5.js / Unity experiment. Replace this block when it ships.</p>
-        </div>
-        <div class="slot">
-          <h3>Next: a design process artifact</h3>
-          <p>Slot reserved for an Axure or Figma case study — research notes, competing wireframes, the version that failed a usability pass, and what changed. Process is the portfolio item.</p>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- ============ BACKGROUND ============ -->
   <section class="frame" id="background">
-    <p class="frame__label">frame: background — study &amp; work</p>
+    <p class="frame__label">background — study &amp; work</p>
     <div class="frame__body">
       <h2>Background</h2>
       <ul class="tl">
@@ -427,7 +414,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.0
 
   <!-- ============ CONTACT ============ -->
   <section class="frame contact" id="contact">
-    <p class="frame__label">frame: contact — open to collaborate</p>
+    <p class="frame__label">contact — open to collaborate</p>
     <div class="frame__body">
       <p class="big">Applying to Digital Media Arts &amp; Engineering at LSU, Fall 2027.</p>
       <p class="lead">I want two years in a studio with artists, programmers and musicians to push my work from functional to felt — to take the systems thinking I have and give it motion, texture, and consequence. Until then I'm building, and I'd like to hear about what you're building.</p>

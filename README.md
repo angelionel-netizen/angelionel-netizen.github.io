@@ -3,19 +3,19 @@
 Single-file static site. No build step, no dependencies.
 
 ## Deploy on GitHub Pages (free, ~3 minutes)
-1. Create a public repo named `YOUR-GITHUB.github.io`.
+1. Create a public repo named `angelionel-netizen.github.io`.
 2. Upload `index.html`, `Ange_Lionel_Ehui_Resume.pdf`, and this README.
-3. Settings → Pages → Source: `main` branch, `/root`. Live at `https://YOUR-GITHUB.github.io`.
+3. Settings → Pages → Source: `main` branch, `/root`. Live at `https://angelionel-netizen.github.io`.
 
 ## Before publishing — replace these placeholders in `index.html`
-- `YOUR-GITHUB` (3 places: hero links, repo link in case study)
 - `YOUR-LINKEDIN` (1 place)
 - Confirm the résumé filename matches the two download links.
 
 ## Structure
-- Hero → WholeCare case study (with interactive system map) → Practice → Background → Contact
-- Two dashed "slot" cards in the Practice section are placeholders for your next two
-  projects. There is a `TODO(Ange)` comment in the HTML marking them.
+Hero → WholeCare case study (with interactive system map) → Practice → Background → Contact
+
+To add a second project, copy the `<section id="wholecare">` block, change the id,
+and keep the same shape: what the problem was, what you decided, what you'd change.
 
 ## Résumé placeholder
 `[Term Year]` under the WholeCare project — replace with the semester you built it
