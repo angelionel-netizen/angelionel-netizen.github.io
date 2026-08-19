@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ange Lionel Ehui — Interactive Media &amp; Systems</title>
+<meta name="description" content="Portfolio of Ange Lionel Ehui, informatics student in Interactive Media &amp; Technology at UL Lafayette. Interaction design, prototyping, and full-stack systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#DCE2DC;
+  --paper:#F8F9F6;
+  --ink:#0F140F;
+  --soft:#4C564C;
+  --line:#B0BBAF;
+  --select:#2A2FD6;
+  --amber:#D9922B;
+  --frame-radius:2px;
+  --gutter:clamp(1.25rem,4vw,4rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--canvas);
+  background-image:radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--select);outline-offset:3px}
+
+/* ---------- layout shell ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 6rem}
+.rail{
+  position:fixed;left:0;top:0;height:100vh;width:170px;
+  display:none;flex-direction:column;justify-content:center;gap:.55rem;
+  padding-left:1.5rem;z-index:20;
+}
+.rail a{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--soft);text-decoration:none;
+  padding:.15rem 0;border-left:2px solid transparent;padding-left:.6rem;
+  transition:color .2s,border-color .2s;
+}
+.rail a:hover,.rail a[aria-current="true"]{color:var(--select);border-color:var(--select)}
+@media(min-width:1400px){.rail{display:flex}}
+
+/* ---------- frame device ---------- */
+.frame{position:relative;margin:0 0 clamp(3.5rem,8vw,7rem)}
+.frame__label{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;
+  color:var(--soft);text-transform:lowercase;margin:0 0 .55rem;
+  display:flex;gap:.75rem;align-items:baseline;
+}
+.frame__label::before{content:"";width:9px;height:9px;border:1.5px solid var(--select);flex:none;transform:translateY(1px)}
+.frame__body{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--frame-radius);
+  padding:clamp(1.5rem,4vw,3.25rem);
+}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:1rem}
+h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+p{margin:0 0 1rem;max-width:66ch}
+.lead{font-size:clamp(1.05rem,1.7vw,1.22rem);color:var(--soft)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.rule{height:1px;background:var(--line);border:0;margin:2.25rem 0}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(4rem,11vh,8rem) 0 0}
+.hero__name{font-size:clamp(3rem,10.5vw,8rem);line-height:.86;margin-bottom:1.5rem}
+.hero__name em{font-style:normal;color:var(--select)}
+.hero__grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:900px){.hero__grid{grid-template-columns:1.5fr 1fr;gap:3.5rem}}
+.hero__thesis{font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.45;font-weight:500;max-width:34ch}
+.specs{border-top:1px solid var(--line);padding-top:1rem}
+.specs dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin:0}
+.specs dt{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:.22rem}
+.specs dd{margin:0;font-size:.95rem}
+.specs a{color:var(--select);text-decoration:none;border-bottom:1px solid rgba(42,47,214,.3)}
+.specs a:hover{border-color:var(--select)}
+
+/* ---------- buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.btn{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;
+  padding:.72rem 1.15rem;border:1px solid var(--ink);border-radius:var(--frame-radius);
+  background:transparent;color:var(--ink);cursor:pointer;transition:background .18s,color .18s,border-color .18s;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--go{background:var(--select);border-color:var(--select);color:#fff}
+.btn--go:hover{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- case study ---------- */
+.case__head{display:grid;gap:1.5rem;grid-template-columns:1fr}
+@media(min-width:820px){.case__head{grid-template-columns:1.35fr 1fr;gap:3rem;align-items:start}}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.tags li{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.05em;
+  padding:.28rem .55rem;border:1px solid var(--line);border-radius:100px;color:var(--soft);
+}
+.meta{margin:0}
+.meta div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.meta div:first-child{border-top:1px solid var(--line)}
+.meta span:first-child{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meta span:last-child{text-align:right;font-weight:500}
+
+/* ---------- signature: flow canvas ---------- */
+.flow{margin:2.5rem 0 0;border:1px solid var(--line);border-radius:var(--frame-radius);background:var(--canvas);background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.flow__hint{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);padding:.6rem .9rem;border-bottom:1px solid var(--line);background:var(--paper)}
+.flow__stage{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4;transition:stroke .18s,fill .18s}
+.node text{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.05em;fill:var(--ink)}
+.node .node__sub{fill:var(--soft);font-size:8px;letter-spacing:.02em}
+.node:hover rect,.node[aria-pressed="true"] rect{stroke:var(--select);stroke-width:2.2}
+.node[aria-pressed="true"] rect{fill:#EDEEFF}
+.node--gate rect{stroke:var(--amber);stroke-dasharray:4 3}
+.node--gate[aria-pressed="true"] rect{fill:#FDF3E2;stroke:var(--amber);stroke-dasharray:none}
+.wire{stroke:var(--soft);stroke-width:1.2;fill:none;color:var(--soft)}
+.wire--dash{stroke-dasharray:3 3;stroke:var(--amber);color:var(--amber)}
+.wirelabel{font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:var(--soft);letter-spacing:.04em}
+.flow__read{padding:1.15rem 1.25rem;border-top:1px solid var(--line);background:var(--paper);min-height:104px}
+.flow__read h4{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--select);margin:0 0 .45rem}
+.flow__read p{margin:0;font-size:.95rem;color:var(--soft);max-width:74ch}
+
+/* ---------- decisions ---------- */
+.decisions{display:grid;gap:1.5rem;grid-template-columns:1fr;margin-top:.5rem}
+@media(min-width:760px){.decisions{grid-template-columns:repeat(3,1fr);gap:2rem}}
+.decision h3{margin-bottom:.4rem}
+.decision p{font-size:.94rem;color:var(--soft);margin:0}
+.decision .mono{display:block;margin-bottom:.7rem;color:var(--select)}
+
+/* ---------- practice / skills ---------- */
+.cols{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,1fr);gap:3rem}}
+@media(min-width:1000px){.cols--3{grid-template-columns:repeat(3,1fr)}}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem;display:flex;justify-content:space-between;gap:1rem}
+.stack li span:last-child{color:var(--soft);font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.05em;text-align:right;padding-top:.2rem}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:1fr;gap:.25rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.tl li{grid-template-columns:150px 1fr;gap:2rem;align-items:baseline}}
+.tl li:last-child{border-bottom:0;padding-bottom:0}
+.tl .when{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.tl p{margin:.3rem 0 0;font-size:.94rem;color:var(--soft)}
+
+/* ---------- next slot ---------- */
+.slot{border:1.5px dashed var(--line);border-radius:var(--frame-radius);padding:1.5rem;background:transparent}
+.slot h3{color:var(--soft);margin-bottom:.4rem}
+.slot p{font-size:.92rem;color:var(--soft);margin:0}
+
+/* ---------- contact ---------- */
+.contact{text-align:left}
+.contact .big{font-size:clamp(1.6rem,4.5vw,3rem);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 1.5rem;max-width:20ch}
+.contact a.mail{color:var(--select);text-decoration:none;border-bottom:2px solid rgba(42,47,214,.3)}
+.contact a.mail:hover{border-color:var(--select)}
+footer{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Section navigation">
+  <a href="#intro">Intro</a>
+  <a href="#wholecare">WholeCare WIS</a>
+  <a href="#practice">Practice</a>
+  <a href="#background">Background</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="shell">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero frame" id="intro">
+    <p class="frame__label">frame: intro — lafayette, la</p>
+    <h1 class="hero__name">Ange<br>Lionel<br><em>Ehui</em></h1>
+    <div class="hero__grid">
+      <div>
+        <p class="hero__thesis">I design interfaces for systems that hold sensitive things — and then I build them, front to back.</p>
+        <p class="lead">Informatics student at UL Lafayette, concentrating in Interactive Media &amp; Technology. My work sits where interaction design meets data architecture: wireframes that survive contact with a real schema, and screens that make a person's control over their own information visible instead of buried.</p>
+        <div class="actions">
+          <a class="btn btn--go" href="#wholecare">See the case study</a>
+          <a class="btn" href="Ange_Lionel_Ehui_Resume.pdf">Résumé (PDF)</a>
+          <a class="btn" href="mailto:eangelionel@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="specs">
+        <dl>
+          <dt>Focus</dt><dd>Interaction design · Prototyping · Full-stack</dd>
+          <dt>Study</dt><dd>B.S. Informatics, UL Lafayette — Dec 2026</dd>
+          <dt>Next</dt><dd>M.F.A./M.S. Digital Media Arts &amp; Engineering, LSU</dd>
+          <dt>Based</dt><dd>Lafayette, Louisiana</dd>
+          <dt>Speaks</dt><dd>French (native) · English (fluent)</dd>
+          <dt>Links</dt><dd><a href="https://github.com/angelionel-netizen">GitHub</a> · <a href="https://linkedin.com/in/ange-ehui-7196b62b1/">LinkedIn</a></dd>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ CASE STUDY ============ -->
+  <section class="frame" id="wholecare">
+    <p class="frame__label">frame: case-study — wholecare wis</p>
+    <div class="frame__body">
+      <div class="case__head">
+        <div>
+          <h2>WholeCare</h2>
+          <p class="lead">A wellness information system for a grocery-retail health clinic — where shoppers book a dietitian in the store they already shop in, and decide for themselves how much of their record that dietitian gets to see.</p>
+          <p>Grocery retail and clinical dietary care don't talk to each other. A shopper standing in an aisle has no way to reach a certified dietitian, and a dietitian has no view of what that person actually eats. The obvious fix — merge the two records — is also the fastest way to lose someone's trust. So the design question wasn't "how do we connect these systems," it was <strong>"how do we let a person connect them, one permission at a time, and take it back whenever they want."</strong></p>
+          <ul class="tags">
+            <li>React 19</li><li>Vite</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>REST</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <div><span>Role</span><span>Sole designer &amp; developer</span></div>
+          <div><span>Context</span><span>Information systems coursework</span></div>
+          <div><span>Scope</span><span>8 screens · 2 portals</span></div>
+          <div><span>Data</span><span>5-table relational schema</span></div>
+          <div><span>API</span><span>4 REST endpoints</span></div>
+          <div><span>Repo</span><span><a href="https://github.com/angelionel-netizen/wholecare-wis" style="color:var(--select);text-decoration:none">wholecare-wis ↗</a></span></div>
+        </div>
+      </div>
+
+      <!-- ---------- SIGNATURE: interactive flow canvas ---------- -->
+      <div class="flow">
+        <p class="flow__hint">System map — select a node to read its job</p>
+        <svg class="flow__stage" viewBox="0 0 760 300" role="group" aria-label="Interactive system architecture map of WholeCare">
+          <defs>
+            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- wires -->
+          <path class="wire" d="M170 78 H240 V132 H298" marker-end="url(#arrow)"/>
+          <path class="wire" d="M170 222 H240 V168 H298" marker-end="url(#arrow)"/>
+          <path class="wire wire--dash" d="M460 132 H530 V118 H588" marker-end="url(#arrow)"/>
+          <path class="wire wire--dash" d="M460 168 H530 V196 H588" marker-end="url(#arrow)"/>
+          <path class="wire" d="M665 150 V158" marker-end="url(#arrow)"/>
+          <text class="wirelabel" x="176" y="70">books · consents</text>
+          <text class="wirelabel" x="176" y="214">requests chart</text>
+          <text class="wirelabel" x="468" y="112">authorized read</text>
+          <text class="wirelabel" x="468" y="216">flags resolved</text>
+
+          <!-- customer portal -->
+          <g class="node" id="n-customer" role="button" tabindex="0" aria-pressed="true" data-title="Customer portal — five screens"
+             data-body="Register, dashboard, booking, nutrition guides, profile and billing. The intake form collects dietary lifestyle alongside explicit, itemized consent — not one blanket checkbox at signup. Every screen after it can be reached in two taps from the dashboard, because a shopper opening this on a phone in a store aisle has about thirty seconds of patience.">
+            <rect x="20" y="44" width="150" height="68" rx="2"/>
+            <text x="34" y="72">CUSTOMER</text>
+            <text x="34" y="88" class="node__sub">5 screens · React SPA</text>
+            <text x="34" y="102" class="node__sub">books, consents, reads</text>
+          </g>
+
+          <!-- provider portal -->
+          <g class="node" id="n-provider" role="button" tabindex="0" aria-pressed="false" data-title="Provider portal — clinician console"
+             data-body="A consultation queue for the day, in-store room assignments, and a documentation pane for clinical notes and recommended market items. Before a clinician opens a chart, the interface shows two verification badges: notes authorized, purchase history authorized. Consent is a thing they can see, not a policy they're assumed to have read.">
+            <rect x="20" y="188" width="150" height="68" rx="2"/>
+            <text x="34" y="216">PROVIDER</text>
+            <text x="34" y="232" class="node__sub">queue · encounter notes</text>
+            <text x="34" y="246" class="node__sub">consent badges</text>
+          </g>
+
+          <!-- consent gate -->
+          <g class="node node--gate" id="n-gate" role="button" tabindex="0" aria-pressed="false" data-title="Consent gate — the hinge of the whole system"
+             data-body="Every read that crosses from the customer side to the provider side passes a per-category permission: chart notes and grocery history are authorized separately, from the profile screen, and revoking one takes a single toggle that applies immediately. Each grant and each revocation is written to a ConsentRecord row with a timestamp, so the system keeps an audit trail rather than just a current state.">
+            <rect x="300" y="108" width="160" height="84" rx="2"/>
+            <text x="314" y="138">CONSENT GATE</text>
+            <text x="314" y="154" class="node__sub">notes · purchase history</text>
+            <text x="314" y="168" class="node__sub">per-category, revocable</text>
+            <text x="314" y="182" class="node__sub">timestamped audit trail</text>
+          </g>
+
+          <!-- api -->
+          <g class="node" id="n-api" role="button" tabindex="0" aria-pressed="false" data-title="Express API — four endpoints"
+             data-body="register, login, providers, appointments. Deliberately small: the interesting logic is in what the endpoints refuse to return. A provider request for an appointment resolves the customer's consent flags first and shapes the payload around them, so an unauthorized field never leaves the server and the client is never trusted to hide it.">
+            <rect x="590" y="88" width="150" height="60" rx="2"/>
+            <text x="604" y="114">EXPRESS API</text>
+            <text x="604" y="130" class="node__sub">4 endpoints · JSON</text>
+          </g>
+
+          <!-- db -->
+          <g class="node" id="n-db" role="button" tabindex="0" aria-pressed="false" data-title="SQLite — normalized to 5 tables"
+             data-body="Customer, Provider, Appointment, ConsentRecord, Recommendation. Consent lives in its own table rather than as columns on the customer row, which is what makes history possible: you can answer 'what was this person's permission on the day of that appointment,' not just 'what is it now.' Foreign keys cascade on delete so a withdrawn account takes its record with it.">
+            <rect x="590" y="160" width="150" height="60" rx="2"/>
+            <text x="604" y="186">SQLITE</text>
+            <text x="604" y="202" class="node__sub">5 tables · better-sqlite3</text>
+          </g>
+        </svg>
+        <div class="flow__read" aria-live="polite">
+          <h4 id="flow-title">Customer portal — five screens</h4>
+          <p id="flow-body">Register, dashboard, booking, nutrition guides, profile and billing. The intake form collects dietary lifestyle alongside explicit, itemized consent — not one blanket checkbox at signup. Every screen after it can be reached in two taps from the dashboard, because a shopper opening this on a phone in a store aisle has about thirty seconds of patience.</p>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="decisions">
+        <div class="decision">
+          <h3>Consent as an interface, not a contract</h3>
+          <span class="mono">design decision</span>
+          <p>The standard pattern is one checkbox at signup that nobody reads. I split it into two named permissions living permanently on the profile screen, each with a plain-language sentence about what it lets a clinician see, and each revocable in one tap. The provider console mirrors the state back as a badge — so both sides of the relationship are looking at the same fact.</p>
+        </div>
+        <div class="decision">
+          <h3>Two portals, one state model</h3>
+          <span class="mono">architecture</span>
+          <p>Rather than building separate apps, the client switches roles against a shared state tree. It made the demo legible to a reviewer — you can watch a booking you just made appear in the clinician's queue — and it forced the consent logic to be defined once, in the data layer, instead of duplicated in two UIs that could drift apart.</p>
+        </div>
+        <div class="decision">
+          <h3>What I'd change next</h3>
+          <span class="mono">postmortem</span>
+          <p>Passwords are stored in plaintext for the coursework demo — the first thing I'd fix is bcrypt hashing and signed sessions. After that: move consent enforcement into middleware so no future endpoint can forget it, and usability-test the permission language with people who don't work in tech, because the whole design rests on whether that sentence is actually understood.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="frame" id="practice">
+    <p class="frame__label">frame: practice — how i work</p>
+    <div class="frame__body">
+      <h2>Practice</h2>
+      <p class="lead">Two years of coursework in human–computer interaction taught me to draw the flow before writing the component. An A.A.S. in application development taught me that the flow is a lie until the database agrees with it. I try to do both.</p>
+
+      <hr class="rule">
+
+      <div class="cols cols--3">
+        <div>
+          <p class="mono">Design &amp; prototyping</p>
+          <ul class="stack">
+            <li><span>Figma</span><span>UI · systems</span></li>
+            <li><span>Axure RP</span><span>interaction specs</span></li>
+            <li><span>Wireframing</span><span>lo → hi fidelity</span></li>
+            <li><span>MIT App Inventor</span><span>mobile concepts</span></li>
+            <li><span>Usability methods</span><span>HCI coursework</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono">Build</p>
+          <ul class="stack">
+            <li><span>JavaScript</span><span>React · Vite</span></li>
+            <li><span>Python</span><span>scripting · data</span></li>
+            <li><span>Java</span><span>OOP</span></li>
+            <li><span>Node.js / Express</span><span>REST APIs</span></li>
+            <li><span>HTML · CSS · Tailwind</span><span>responsive</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono">Data &amp; foundations</p>
+          <ul class="stack">
+            <li><span>SQL</span><span>schema design</span></li>
+            <li><span>SQLite</span><span>better-sqlite3</span></li>
+            <li><span>Data modeling</span><span>normalization</span></li>
+            <li><span>Git &amp; GitHub</span><span>version control</span></li>
+            <li><span>Microsoft 365</span><span>documentation</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <!-- TODO(Ange): replace each slot below with a real project as you finish it.
+           Keep the same shape: what the problem was, what you decided, what you'd change. -->
+      <div class="cols">
+        <div class="slot">
+          <h3>Next: an interactive piece</h3>
+          <p>DMAE reviewers want to see motion, sound, or play — not only systems. Slot reserved for a Three.js / p5.js / Unity experiment. Replace this block when it ships.</p>
+        </div>
+        <div class="slot">
+          <h3>Next: a design process artifact</h3>
+          <p>Slot reserved for an Axure or Figma case study — research notes, competing wireframes, the version that failed a usability pass, and what changed. Process is the portfolio item.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section class="frame" id="background">
+    <p class="frame__label">frame: background — study &amp; work</p>
+    <div class="frame__body">
+      <h2>Background</h2>
+      <ul class="tl">
+        <li>
+          <span class="when">Aug 2023 — Dec 2026</span>
+          <div>
+            <h3>B.S. Informatics, Interactive Media &amp; Technology — University of Louisiana at Lafayette</h3>
+            <p>Ray P. Authement College of Sciences. Coursework in human–computer interaction, computer science, and information systems. Dean's List, Fall 2023. Cayenne International Transfer Scholarship, Fall 2023–present.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Feb 2024 — present</span>
+          <div>
+            <h3>Property Assistant — UL Lafayette Office of University Housing</h3>
+            <p>Front-line for a residential building: access control, guest logging, incident reporting, and routing student maintenance requests through the housing ticketing system. Daily practice at being the human interface to software other people designed — which is most of what taught me to notice when a form asks for the wrong thing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Aug 2021 — May 2023</span>
+          <div>
+            <h3>A.A.S. Application &amp; Software Development — South Louisiana Community College</h3>
+            <p>Programming fundamentals, databases, and software development lifecycle. Member of the Diversity &amp; Inclusion Programming Board — coordinated meetings and ran outreach for campus events.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">May — Jul 2023</span>
+          <div>
+            <h3>Sales Representative Intern — Orange Money, Côte d'Ivoire</h3>
+            <p>Mobile-money storefront for one of West Africa's largest telecom operators. Walked high volumes of customers through digital financial products in French, and resolved account complaints end to end — a crash course in explaining a technical system to someone who did not choose to learn it.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="frame contact" id="contact">
+    <p class="frame__label">frame: contact — open to collaborate</p>
+    <div class="frame__body">
+      <p class="big">Applying to Digital Media Arts &amp; Engineering at LSU, Fall 2027.</p>
+      <p class="lead">I want two years in a studio with artists, programmers and musicians to push my work from functional to felt — to take the systems thinking I have and give it motion, texture, and consequence. Until then I'm building, and I'd like to hear about what you're building.</p>
+      <div class="actions">
+        <a class="btn btn--go" href="mailto:eangelionel@gmail.com">eangelionel@gmail.com</a>
+        <a class="btn" href="tel:+13378066015">337-806-6015</a>
+        <a class="btn" href="Ange_Lionel_Ehui_Resume.pdf">Download résumé</a>
+      </div>
+    </div>
+    <footer>
+      <span>Ange Lionel Ehui · Lafayette, LA</span>
+      <span>Built from scratch — HTML, CSS, vanilla JS</span>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  /* ---- flow canvas ---- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.node'));
+  var title = document.getElementById('flow-title');
+  var body  = document.getElementById('flow-body');
+
+  function select(node){
+    nodes.forEach(function(n){ n.setAttribute('aria-pressed', String(n === node)); });
+    title.textContent = node.dataset.title;
+    body.textContent  = node.dataset.body;
+  }
+  nodes.forEach(function(node){
+    node.addEventListener('click', function(){ select(node); });
+    node.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(node); }
+    });
+  });
+
+  /* ---- rail current-section ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        links.forEach(function(a,i){
+          a.setAttribute('aria-current', String(sections[i] === entry.target));
+        });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
